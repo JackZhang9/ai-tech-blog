@@ -1,0 +1,21 @@
+---
+interface Props {
+  tags: string[];
+  /** 链接到 /tags/<tag> */
+  linkable?: boolean;
+}
+const { tags, linkable = true } = Astro.props;
+---
+{tags.length > 0 && (
+  <ul class="tag-list" role="list">
+    {tags.map((t) => (
+      <li>
+        {linkable ? (
+          <a class="tag" href={`/tags/${encodeURIComponent(t)}/`}>#{t}</a>
+        ) : (
+          <span class="tag">#{t}</span>
+        )}
+      </li>
+    ))}
+  </ul>
+)}

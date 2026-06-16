@@ -1,0 +1,20 @@
+{
+  "name": "ai-tech-blog",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A minimal MVP personal blog for sharing AI technology, built with Astro.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.1.0",
+    "@astrojs/rss": "^4.0.10",
+    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/mdx": "^4.0.3"
+  }
+}

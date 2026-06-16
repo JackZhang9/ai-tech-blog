@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title="AI Tech Blog" description="关于 AI 技术的个人笔记：模型、Agent、RAG、工程实践。">
+  <section class="hero">
+    <h1>AI Tech Blog</h1>
+    <p class="hero-subtitle">一个安静写 AI 笔记的地方 —— 模型、Agent、RAG、工程实践。</p>
+    <p class="hero-meta">共 {posts.length} 篇文章 · 订阅 <a href="/rss.xml">RSS</a></p>
+  </section>
+
+  <section>
+    <h2 class="section-title">最新文章</h2>
+    {posts.length === 0 ? (
+      <p class="empty">还没有文章。在 <code>src/content/posts/</code> 下新建一个 <code>.md</code> 文件即可。</p>
+    ) : (
+      <ul class="post-list" role="list">
+        {posts.map((post) => <PostCard post={post} />)}
+      </ul>
+    )}
+  </section>
+</BaseLayout>

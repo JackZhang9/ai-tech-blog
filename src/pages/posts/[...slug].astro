@@ -1,0 +1,29 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+// 极简阅读时长：中文按 300 字/分钟，英文按 200 词/分钟
+const text = post.body ?? '';
+const cnChars = (text.match(/[一-龥]/g) || []).length;
+const enWords = (text.match(/[A-Za-z]+/g) || []).length;
+const minutes = Math.max(1, Math.round(cnChars / 300 + enWords / 200));
+const readingTime = `${minutes} 分钟阅读`;
+---
+<PostLayout post={post} readingTime={readingTime}>
+  <Content />
+</PostLayout>

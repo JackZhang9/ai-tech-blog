@@ -1,0 +1,25 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import TagList from './TagList.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+---
+<li class="post-card">
+  <a class="post-card-link" href={`/posts/${post.slug}/`}>
+    <h3 class="post-card-title">{title}</h3>
+    <p class="post-card-meta">
+      <FormattedDate date={pubDate} />
+    </p>
+    <p class="post-card-desc">{description}</p>
+  </a>
+  {tags.length > 0 && (
+    <div class="post-card-tags">
+      <TagList tags={tags} />
+    </div>
+  )}
+</li>

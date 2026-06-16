@@ -1,0 +1,32 @@
+---
+// 暗 / 亮 / 系统 三态切换。点击循环切换，写入 localStorage。
+---
+<button
+  class="theme-toggle"
+  type="button"
+  aria-label="切换主题"
+  title="切换主题"
+  data-theme-toggle
+>
+  <span class="icon-sun" aria-hidden="true">☀️</span>
+  <span class="icon-moon" aria-hidden="true">🌙</span>
+</button>
+
+<script is:inline>
+  (function () {
+    const KEY = 'theme';
+    const html = document.documentElement;
+    const button = document.querySelector('[data-theme-toggle]');
+    if (!button) return;
+
+    function current() {
+      return html.dataset.theme === 'dark' ? 'dark' : 'light';
+    }
+    function flip() {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      html.dataset.theme = next;
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    }
+    button.addEventListener('click', flip);
+  })();
+</script>
